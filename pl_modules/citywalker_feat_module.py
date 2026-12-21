@@ -166,8 +166,7 @@ class CityWalkerFeatModule(pl.LightningModule):
             # Compute L1 loss for waypoints
             waypoints_target = batch['waypoints']
             waypoints_target *= batch['step_scale'].unsqueeze(-1).unsqueeze(-1)
-            # l1_loss = F.l1_loss(wp_pred, waypoints_target, reduction='none')
-            l1_loss = F.mse_loss(wp_pred, waypoints_target, reduction='none') ** 0.5
+            l1_loss = F.l1_loss(wp_pred, waypoints_target, reduction='none')
             
             # Compute accuracy for "arrived" prediction
             arrived_target = batch['arrived']
